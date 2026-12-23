@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Investigator Profile | DFIR Investigator{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- Page Heading -->
+    <div class="page-header">
+
+        <div>
+            <p class="subtitle">ACCOUNT INFORMATION</p>
+
+            <h1>Investigator Profile</h1>
+
+            <p class="description">
+                View your account information and investigator details.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+                DI
+            </div>
+
+            <div class="profile-heading">
+
+                <h2>{{ investigator.username }}</h2>
+
+                <p>{{ investigator.role | title }}</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Profile Information -->
+        <div class="profile-information">
+
+            <h3>Personal Information</h3>
+
+            <div class="profile-info-grid">
+
+                <div class="profile-info-item">
+
+                    <span>Username</span>
+
+                    <strong>
+                        {{ investigator.username }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Email Address</span>
+
+                    <strong>
+                        {{ investigator.email }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Account Role</span>
+
+                    <strong>
+                        {{ investigator.role | title }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Account Created</span>
+
+                    <strong>
+                        {{ investigator.created_at }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+       <div class="profile-footer">
+
+    <p>
+        Manage your investigator account information.
+    </p>
+
+    <div class="profile-actions">
+
+        <a href="{{ url_for('edit_investigator_profile') }}"
+           class="primary-button">
+            Edit Profile
+        </a>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="secondary-button">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,121 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}DFIR Investigator{% endblock %}</title>
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='favicon2.png') }}" />
+
+    <link rel="stylesheet" type="text/css"
+          href="{{ url_for('static', filename='css/style.css') }}" />
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <div class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo">
+             <img src="{{ url_for('static', filename='favicon2.png') }}"
+         alt="DFIR Logo"  class="logo-img" />
+            <span>DFIR Investigator</span>
+        </a>
+
+        <div class="nav-links">
+
+    <a href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('cases') }}">
+        Cases
+    </a>
+
+    <a href="{{ url_for('evidence_list') }}">
+        Evidence
+    </a>
+
+    <a href="{{ url_for('timeline_list') }}">
+        Timeline
+    </a>
+
+    <a href="{{ url_for('reports') }}">
+    Reports
+    </a>
+
+</div>
+
+       
+<a href="{{ url_for('investigator_profile') }}"
+   class="user-profile">
+
+    <span class="user-icon">
+        DI
+    </span>
+
+    <span class="user-info">
+        <span class="user-name">Investigator</span>
+        <span class="user-role">DFIR Account</span>
+    </span>
+
+</a>
+
+{% if g.user %}
+<form method="post" action="{{ url_for('logout') }}"><div>
+    <button type="submit" class="secondary-button">Log out</button>
+</div></form>
+{% endif %}
+
+    </div>
+
+
+    <!-- Flash Messages -->
+
+    <div class="container messages">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- Page Content -->
+
+   <div class="container" id="main-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+
+    <div class="footer">
+        DFIR Investigator | Digital Forensics Platform
+    </div>
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

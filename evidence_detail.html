@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <p class="subtitle">DIGITAL EVIDENCE</p>
+
+        <h1>Evidence Details</h1>
+
+        <p class="description">
+            Review evidence information and verify its integrity.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>{{ evidence.original_filename }}</h2>
+
+        <div class="evidence-information">
+
+            <div class="info-row">
+                <span>Evidence ID</span>
+                <strong>#{{ evidence.id }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Case ID</span>
+                <strong>#{{ evidence.case_id }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>File Type</span>
+                <strong>{{ evidence.file_type }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>File Size</span>
+                <strong>
+                    {{ "%.2f"|format(evidence.file_size / 1024) }} KB
+                </strong>
+            </div>
+
+            <div class="info-row">
+                <span>Uploaded At</span>
+                <strong>{{ evidence.uploaded_at }}</strong>
+            </div>
+
+        </div>
+
+        <form method="post"
+      action="{{ url_for('analyze_evidence', evidence_id=evidence.id) }}"
+       onsubmit="return confirmEvidenceAnalysis()"><div>
+
+      <button type="submit" class="primary-button">
+        Analyze Evidence
+      </button>
+
+         </div></form>
+
+       <a href="{{ url_for('evidence_analysis', evidence_id=evidence.id) }}" 
+           class="view-analysis-button">
+              View Analysis Results
+       </a>
+
+        <div class="hash-section">
+
+            <h3>SHA-256 Hash</h3>
+
+            <p class="hash-value">
+                {{ evidence.sha256_hash }}
+            </p>
+
+            <p class="help-text">
+                This hash acts as the evidence integrity fingerprint.
+            </p>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <form method="post"
+                  action="{{ url_for('verify_evidence', evidence_id=evidence.id) }}"><div>
+
+                <button type="submit"
+                        class="primary-button">
+                    Verify Integrity
+                </button>
+
+            </div></form>
+
+
+            <a href="{{ url_for('download_evidence', evidence_id=evidence.id) }}"
+               class="secondary-button">
+                Download Original
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chain of Custody -->
+
+    <div class="form-card">
+
+        <h2>Chain of Custody</h2>
+
+        <p class="form-description">
+            Recorded actions performed on this evidence.
+        </p>
+
+        {% if custody_records %}
+
+            {% for record in custody_records %}
+
+                <div class="custody-item">
+
+                    <h3>{{ record.action }}</h3>
+
+                    <p>{{ record.details }}</p>
+
+                    <span>{{ record.action_time }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="help-text">
+                No custody records available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <p class="subtitle">INVESTIGATION EVENTS</p>
+
+        <h1>Case Timelines</h1>
+
+        <p class="description">
+            Select a case to view its investigation timeline.
+        </p>
+    </div>
+
+</div>
+
+<div class="cases-section">
+
+    <div class="section-heading">
+        <h2>Available Cases</h2>
+        <span>{{ cases|length }} Cases</span>
+    </div>
+
+    {% if cases %}
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+                    <tr>
+                        <th>Case Code</th>
+                        <th>Case Title</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for case in cases %}
+
+                        <tr>
+
+                            <td>{{ case.case_code }}</td>
+
+                            <td>{{ case.title }}</td>
+
+                            <td>{{ case.status }}</td>
+
+                            <td>{{ case.created_at }}</td>
+
+                            <td>
+                                <a
+                                    href="{{ url_for(
+                                        'case_timeline',
+                                        case_id=case.id
+                                    ) }}"
+                                    class="view-link"
+                                >
+                                    View Timeline
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No Cases Available</h3>
+
+            <p>Create a case before viewing its timeline.</p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

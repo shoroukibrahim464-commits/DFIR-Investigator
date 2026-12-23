@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cases | DFIR Investigator{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <p class="subtitle">INVESTIGATION MANAGEMENT</p>
+
+        <h1>Investigation Cases</h1>
+
+        <p class="description">
+            View and manage all your digital forensic investigations.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('create_case') }}"
+       class="primary-button">
+
+        + New Investigation
+
+    </a>
+
+</div>
+
+
+<div class="cases-section">
+
+    <div class="section-heading">
+
+        <h2>All Cases</h2>
+
+        <p>
+            Total investigations: {{ cases|length }}
+        </p>
+
+    </div>
+
+
+    {% if cases %}
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Case ID</th>
+
+                        <th>Investigation</th>
+
+                        <th>Priority</th>
+
+                        <th>Status</th>
+
+                        <th>Created</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for case in cases %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ case.case_code }}</strong>
+                            </td>
+
+                            <td>
+                                {{ case.title }}
+                            </td>
+
+                            <td>
+
+                                <span class="priority {{ case.priority|lower }}">
+                                    {{ case.priority }}
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="status {{ case.status|lower|replace(' ', '-') }}">
+                                    {{ case.status }}
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ case.created_at }}
+                            </td>
+
+                            <td>
+
+                                <a class="view-link"
+                                   href="{{ url_for('case_detail', case_id=case.id) }}">
+
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">⌕</div>
+
+            <h3>No Investigation Cases</h3>
+
+            <p>
+                You haven't created any investigations yet.
+            </p>
+
+            <a href="{{ url_for('create_case') }}"
+               class="primary-button">
+
+                Create Your First Case
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

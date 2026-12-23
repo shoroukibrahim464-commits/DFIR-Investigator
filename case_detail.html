@@ -1,0 +1,198 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <p class="subtitle">INVESTIGATION DETAILS</p>
+
+        <h1>{{ case.title }}</h1>
+
+        <p class="description">
+            {{ case.case_code }}
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('cases') }}"
+       class="secondary-button">
+        Back to Cases
+    </a>
+
+</div>
+
+
+<!-- Case Information -->
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>Case Information</h2>
+
+        <div class="info-row">
+            <span>Case Code</span>
+            <strong>{{ case.case_code }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Priority</span>
+            <strong>{{ case.priority }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Current Status</span>
+            <strong>{{ case.status }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Created At</span>
+            <strong>{{ case.created_at }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Description</span>
+            <strong>{{ case.description or "No description" }}</strong>
+        </div>
+
+
+        <!-- Update Status -->
+
+        <form method="post"
+              action="{{ url_for('update_case_status', case_id=case.id) }}"><div>
+
+            <label for="status">
+                Update Case Status
+            </label>
+
+            <select name="status" id="status">
+
+                <option value="Open"
+                    {% if case.status == "Open" %}selected="selected"{% endif %}>
+                    Open
+                </option>
+
+                <option value="Under Investigation"
+                    {% if case.status == "Under Investigation" %}selected="selected"{% endif %}>
+                    Under Investigation
+                </option>
+
+                <option value="Closed"
+                    {% if case.status == "Closed" %}selected="selected"{% endif %}>
+                    Closed
+                </option>
+
+            </select>
+
+            <button type="submit" class="primary-button">
+                Update Status
+            </button>
+
+        </div></form>
+
+    </div>
+
+    <!-- Case Information -->
+<div class="case-details">
+    <h1>{{ case.title }}</h1>
+    <p>{{ case.description }}</p>
+</div>
+
+<!-- Investigation Timeline Link -->
+<div class="case-actions">
+    <a href="{{ url_for('case_timeline', case_id=case.id) }}"
+       class="secondary-button">
+        View Investigation Timeline
+    </a>
+</div>
+
+<!-- Evidence Section -->
+<div class="evidence-section">
+
+    <!-- Evidence Section -->
+
+    <div class="form-card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Digital Evidence</h2>
+
+                <p class="form-description">
+                    Evidence files associated with this investigation.
+                </p>
+            </div>
+
+            <a href="{{ url_for('upload_evidence', case_id=case.id) }}"
+               class="primary-button">
+                + Upload Evidence
+            </a>
+ 
+    
+
+        </div>
+
+
+        {% if evidence_list %}
+
+            <div class="evidence-list">
+
+                {% for evidence in evidence_list %}
+
+                    <div class="evidence-item">
+
+                        <div>
+
+                            <h3>
+                                {{ evidence.original_filename }}
+                            </h3>
+
+                            <p>
+                                {{ evidence.file_type }}
+                                |
+                                {{ "%.2f"|format(evidence.file_size / 1024) }} KB
+                            </p>
+
+                            <span>
+                                {{ evidence.uploaded_at }}
+                            </span>
+
+                        </div>
+
+                        <a href="{{ url_for('evidence_detail', evidence_id=evidence.id) }}"
+                           class="secondary-button">
+                            View Details
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <h3>No Evidence Uploaded</h3>
+
+                <p>
+                    Upload your first evidence file to begin the investigation.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+

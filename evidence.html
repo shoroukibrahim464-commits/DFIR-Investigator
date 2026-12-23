@@ -1,0 +1,126 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <p class="subtitle">DIGITAL EVIDENCE</p>
+
+        <h1>Evidence Management</h1>
+
+        <p class="description">
+            View and manage all uploaded investigation evidence.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="cases-section">
+
+    <div class="section-heading">
+
+        <h2>Uploaded Evidence</h2>
+
+        <span>{{ evidence_list|length }} Evidence Files</span>
+
+    </div>
+
+
+    {% if evidence_list %}
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Evidence ID</th>
+                        <th>Filename</th>
+                        <th>Associated Case</th>
+                        <th>File Type</th>
+                        <th>File Size</th>
+                        <th>Uploaded At</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for evidence in evidence_list %}
+
+                        <tr>
+
+                            <td>
+                                #{{ evidence.id }}
+                            </td>
+
+                            <td>
+                                {{ evidence.original_filename }}
+                            </td>
+
+                            <td>
+                                {{ evidence.case_code }}
+                            </td>
+
+                            <td>
+                                {{ evidence.file_type }}
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(evidence.file_size / 1024) }} KB
+                            </td>
+
+                            <td>
+                                {{ evidence.uploaded_at }}
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for(
+                                    'evidence_detail',
+                                    evidence_id=evidence.id
+                                ) }}" class="view-link">
+
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No Evidence Uploaded</h3>
+
+            <p>
+                There are currently no evidence files in the system.
+            </p>
+
+            <p>
+                Open a case to upload your first evidence file.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

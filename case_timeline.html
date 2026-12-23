@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="timeline-page">
+
+    <div class="page-header">
+
+        <div>
+            <p class="subtitle">INCIDENT RECONSTRUCTION</p>
+
+            <h1>Investigation Timeline</h1>
+
+            <p class="description">
+                Chronological events for {{ case.title }}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="timeline-actions">
+
+        <form method="post"
+              action="{{ url_for('generate_timeline', case_id=case.id) }}"><div>
+
+            <button type="submit" class="primary-button">
+                Generate Timeline
+            </button>
+
+        </div></form>
+
+        <a href="{{ url_for('case_detail', case_id=case.id) }}"
+           class="secondary-button">
+            Back to Case
+        </a>
+
+    </div>
+
+    <div class="timeline-card">
+
+        <div class="timeline-heading">
+
+            <div>
+                <h2>Timeline Events</h2>
+
+                <p>
+                    {{ events|length }} event(s) recorded
+                </p>
+            </div>
+
+        </div>
+
+        {% if events %}
+
+            <div class="timeline-list">
+
+                {% for event in events %}
+
+                    <div class="timeline-event">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-event-content">
+
+                            <div class="timeline-event-top">
+
+                                <span class="timeline-type">
+                                    {{ event.source_type }}
+                                </span>
+
+                                <span class="timeline-date">
+                                    {{ event.event_time }}
+                                </span>
+
+                            </div>
+
+                            <h3>{{ event.description }}</h3>
+
+                            {% if event.original_filename %}
+
+                                <p class="timeline-source">
+                                    Evidence:
+                                    {{ event.original_filename }}
+                                </p>
+
+                            {% endif %}
+
+                            {% if event.original_timestamp %}
+
+                                <p class="timeline-original">
+                                    Original timestamp:
+                                    {{ event.original_timestamp }}
+                                </p>
+
+                            {% endif %}
+
+                            {% if event.timezone_note %}
+
+                                <p class="timeline-original">
+                                    {{ event.timezone_note }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <h3>No timeline events yet</h3>
+
+                <p>
+                    Generate the timeline to extract events
+                    from the evidence uploaded to this case.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

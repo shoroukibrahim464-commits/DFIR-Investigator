@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Case | DFIR Investigator{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <p class="subtitle">CASE MANAGEMENT</p>
+
+        <h1>Create Investigation</h1>
+
+        <p class="description">
+            Enter the information required to start a new investigation.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('cases') }}" class="secondary-button">
+        Back to Cases
+    </a>
+
+</div>
+
+
+<div class="form-section">
+
+    <form method="post"
+          action="{{ url_for('create_case') }}"><div>
+
+        <!-- Investigation Title -->
+
+        <div class="form-group">
+
+            <label for="title">
+                Investigation Title *
+            </label>
+
+           <input
+             type="text"
+             name="title"
+            id="title" class="req min3" />
+
+        </div>
+
+
+        <!-- Description -->
+
+        <div class="form-group">
+
+            <label for="description">
+                Investigation Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="6" cols="60"></textarea>
+
+        </div>
+
+
+        <!-- Priority -->
+
+        <div class="form-group">
+
+            <label for="priority">
+                Investigation Priority *
+            </label>
+
+            <select id="priority"
+                    name="priority" class="req">
+
+                <option value="">Select Priority</option>
+
+                <option value="Low">Low</option>
+
+                <option value="Medium" selected="selected">Medium</option>
+
+                <option value="High">High</option>
+
+                <option value="Critical">Critical</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Initial Status -->
+
+        <div class="form-group">
+
+            <label>Initial Status</label>
+
+            <input type="text"
+                   value="Open"
+                   disabled="disabled" />
+
+            <small>
+                Every new investigation starts with Open status.
+            </small>
+
+        </div>
+
+
+        <!-- Submit -->
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('cases') }}"
+               class="secondary-button">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="primary-button">
+
+                Create Investigation
+
+            </button>
+
+        </div>
+
+    </div></form>
+
+</div>
+
+{% endblock %}

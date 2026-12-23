@@ -1,0 +1,208 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | DFIR Investigator{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+
+<div class="welcome-section">
+
+    <div>
+
+        <p class="subtitle">
+            DIGITAL FORENSICS &amp; INCIDENT RESPONSE
+        </p>
+
+        <h1>Investigation Dashboard</h1>
+
+        <p class="description">
+            Manage investigations, preserve digital evidence,
+            and analyze suspicious activities from one platform.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('create_case') }}"
+       class="primary-button">
+
+        + Create Investigation
+
+    </a>
+
+</div>
+
+
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <p>Active Cases</p>
+
+        <h2 id="active-cases">{{ stats.active_cases }}</h2>
+
+        <span>Current investigations</span>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>Total Evidence</p>
+
+       <h2 id="total-evidence">{{ stats.total_evidence }}</h2>
+
+        <span>Uploaded evidence files</span>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>Security Alerts</p>
+
+       <h2 id="total-alerts">{{ stats.total_alerts }}</h2>
+
+        <span>Detected suspicious activities</span>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>Indicators of Compromise</p>
+
+        <h2 id="total-iocs">{{ stats.total_iocs }}</h2>
+
+        <span>Extracted IOCs</span>
+
+    </div>
+
+</div>
+
+
+<!-- Recent Activity -->
+
+<div class="activity-section">
+
+    <div class="section-heading">
+
+        <h2>Recent Activity</h2>
+
+        <p>
+            Latest investigations created in the system.
+        </p>
+
+    </div>
+
+
+    {% if activities %}
+
+        {% for activity in activities %}
+
+            <div class="activity-item">
+
+                <div class="activity-dot"></div>
+
+                <div>
+
+                    <h3>
+                        {{ activity.title }}
+                    </h3>
+
+                    <p>
+                        {{ activity.case_code }} |
+                        {{ activity.status }}
+                    </p>
+
+                    <p class="activity-date">
+                          Created: {{ activity.created_at }}
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('case_detail', case_id=activity.id) }}">
+                  View
+               </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">⌕</div>
+
+            <h3>No Recent Activity</h3>
+
+            <p>
+                Your investigation activities will appear here
+                once you start creating cases.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Modules -->
+
+<div class="modules-section">
+
+    <h2>Investigation Modules</h2>
+
+    <p class="section-description">
+        Main tools available in the DFIR platform.
+    </p>
+
+    <div class="modules-grid">
+
+        <div class="module-card">
+            <span>01</span>
+            <h3>Case Management</h3>
+            <p>Create and organize investigation cases.</p>
+        </div>
+
+        <div class="module-card">
+            <span>02</span>
+            <h3>Evidence Management</h3>
+            <p>Upload and preserve digital evidence.</p>
+        </div>
+
+        <div class="module-card">
+            <span>03</span>
+            <h3>Forensic Analysis</h3>
+            <p>Extract useful information from evidence.</p>
+        </div>
+
+        <div class="module-card">
+            <span>04</span>
+            <h3>IOC Extraction</h3>
+            <p>Identify suspicious IPs, URLs, and domains.</p>
+        </div>
+
+        <div class="module-card">
+            <span>05</span>
+            <h3>Timeline Analysis</h3>
+            <p>Reconstruct the sequence of events.</p>
+        </div>
+
+        <div class="module-card">
+            <span>06</span>
+            <h3>Investigation Reports</h3>
+            <p>Generate investigation reports.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

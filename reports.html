@@ -1,0 +1,421 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <p class="subtitle">DIGITAL FORENSICS</p>
+        <h1>Forensic Investigation Reports</h1>
+        <p class="description">
+            Detailed investigation findings and extracted digital evidence.
+        </p>
+    </div>
+</div>
+
+
+<!-- CASE INFORMATION -->
+
+<div class="cases-section">
+
+    <div class="section-heading">
+        <h2>Investigation Cases</h2>
+        <span>{{ cases|length }} Cases</span>
+    </div>
+
+    {% if cases %}
+
+        {% for case in cases %}
+
+            <div class="analysis-card">
+
+                <h2>{{ case.case_code }} - {{ case.title }}</h2>
+
+                <div class="metadata-grid">
+                    <div>
+                        <strong>Status</strong>
+                        <p>{{ case.status }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Priority</strong>
+                        <p>{{ case.priority }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Created At</strong>
+                        <p>{{ case.created_at }}</p>
+                    </div>
+                </div>
+
+                {% if case.description %}
+                    <p>{{ case.description }}</p>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-state">No investigation cases available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- EVIDENCE REPORTS -->
+
+<div class="cases-section">
+
+    <div class="section-heading">
+        <h2>Digital Evidence Findings</h2>
+        <span>{{ evidence_reports|length }} Evidence Files</span>
+    </div>
+
+    {% if evidence_reports %}
+
+        {% for evidence in evidence_reports %}
+
+            <div class="analysis-card">
+
+                <h2>{{ evidence.original_filename }}</h2>
+
+                <p class="description">
+                    Case: {{ evidence.case_code }} -
+                    {{ evidence.case_title }}
+                </p>
+
+                <h3>Evidence Metadata</h3>
+
+                <div class="metadata-grid">
+
+                    <div>
+                        <strong>Evidence ID</strong>
+                        <p>#{{ evidence.id }}</p>
+                    </div>
+
+                    <div>
+                        <strong>File Type</strong>
+                        <p>{{ evidence.file_type }}</p>
+                    </div>
+
+                    <div>
+                        <strong>File Size</strong>
+                        <p>{{ "%.2f"|format(evidence.file_size / 1024) }} KB</p>
+                    </div>
+
+                    <div>
+                        <strong>Uploaded At</strong>
+                        <p>{{ evidence.uploaded_at }}</p>
+                    </div>
+
+                </div>
+
+                <h3>SHA-256 Hash</h3>
+
+                <p class="hash-value">
+                    {{ evidence.sha256_hash }}
+                </p>
+
+
+                {% if evidence.analysis %}
+
+                    {% set analysis = evidence.analysis %}
+
+                    <!-- ANALYSIS INFORMATION -->
+
+                    <h3>Analysis Information</h3>
+
+                    <p>
+                        Analysis Time:
+                        {{ analysis.analysis_time }}
+                    </p>
+
+
+                    <!-- FILE METADATA -->
+
+                    <h3>Extracted File Metadata</h3>
+
+                    <div class="metadata-grid">
+
+                        <div>
+                            <strong>Filename</strong>
+                            <p>{{ analysis.metadata.filename }}</p>
+                        </div>
+
+                        <div>
+                            <strong>Extension</strong>
+                            <p>{{ analysis.metadata.extension }}</p>
+                        </div>
+
+                        <div>
+                            <strong>Created Time</strong>
+                            <p>{{ analysis.metadata.created_time }}</p>
+                        </div>
+
+                        <div>
+                            <strong>Modified Time</strong>
+                            <p>{{ analysis.metadata.modified_time }}</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXTRACTED CONTENT -->
+
+                    <h3>Extracted Information</h3>
+
+                    {% set extracted = analysis.extracted_data %}
+
+                    {% if extracted.email %}
+
+                        <h4>Email Information</h4>
+
+                        <div class="content-preview">
+
+                            <p>
+                                <strong>Sender:</strong>
+                                {{ extracted.email.sender }}
+                            </p>
+
+                            <p>
+                                <strong>Receiver:</strong>
+                                {{ extracted.email.receiver }}
+                            </p>
+
+                            <p>
+                                <strong>Subject:</strong>
+                                {{ extracted.email.subject }}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ extracted.email.date }}
+                            </p>
+
+                            <p>
+                                <strong>Body:</strong>
+                            </p>
+
+                            <pre>{{ extracted.email.body }}</pre>
+
+                        </div>
+
+                    {% elif extracted.content_preview is defined %}
+
+                        <div class="content-preview">
+                            <pre>{{ extracted.content_preview | tojson(indent=2) }}</pre>
+                        </div>
+
+                    {% elif extracted.rows_preview is defined %}
+
+                        <p>
+                            CSV rows extracted:
+                            {{ extracted.row_count }}
+                        </p>
+
+                        <p>
+                            Columns:
+                            {{ extracted.columns | join(", ") }}
+                        </p>
+
+                        <div class="content-preview">
+                            <pre>{{ extracted.rows_preview | tojson(indent=2) }}</pre>
+                        </div>
+
+                    {% elif extracted.message is defined %}
+
+                        <p>{{ extracted.message }}</p>
+
+                    {% endif %}
+
+
+                    <!-- IOC RESULTS -->
+
+                    <h3>Indicators of Compromise (IOCs)</h3>
+
+                    {% set iocs = analysis.iocs %}
+
+                    {% set ioc_count =
+                        iocs.urls|length +
+                        iocs.emails|length +
+                        iocs.ip_addresses|length +
+                        iocs.domains|length
+                    %}
+
+                    <p>Total extracted indicators: {{ ioc_count }}</p>
+
+                    {% for category, values in iocs.items() %}
+
+                        <div class="ioc-section">
+
+                            <h4>
+                                {{ category.replace("_", " ") | title }}
+                            </h4>
+
+                            {% if values %}
+
+                                <ul>
+                                    {% for value in values %}
+                                        <li class="ioc-value">
+                                            {{ value }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+
+                            {% else %}
+
+                                <p>No indicators found.</p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="help-text">
+                        This evidence has not been analyzed yet.
+                        Open its Evidence Details page to analyze it.
+                    </p>
+
+                    <a
+                        href="{{ url_for(
+                            'evidence_detail',
+                            evidence_id=evidence.id
+                        ) }}"
+                        class="view-link"
+                    >
+                        Open Evidence Details
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-state">No evidence files have been uploaded.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- CHAIN OF CUSTODY -->
+
+<div class="cases-section">
+
+    <div class="section-heading">
+        <h2>Chain of Custody Records</h2>
+        <span>{{ custody_records|length }} Records</span>
+    </div>
+
+    {% if custody_records %}
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+                    <tr>
+                        <th>Evidence</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in custody_records %}
+
+                        <tr>
+                            <td>{{ record.original_filename }}</td>
+                            <td>{{ record.action }}</td>
+                            <td>{{ record.details }}</td>
+                            <td>{{ record.action_time }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-state">No custody records available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- TIMELINE EVENTS -->
+
+<div class="cases-section">
+
+    <div class="section-heading">
+        <h2>Investigation Timeline Events</h2>
+        <span>{{ timeline_events|length }} Events</span>
+    </div>
+
+    {% if timeline_events %}
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+                    <tr>
+                        <th>Case</th>
+                        <th>Evidence</th>
+                        <th>Event Type</th>
+                        <th>Description</th>
+                        <th>Event Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for event in timeline_events %}
+
+                        <tr>
+                            <td>{{ event.case_code }}</td>
+
+                            <td>
+                                {{ event.original_filename or "N/A" }}
+                            </td>
+
+                            <td>{{ event.source_type }}</td>
+
+                            <td>{{ event.description }}</td>
+
+                            <td>{{ event.event_time }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-state">No timeline events available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

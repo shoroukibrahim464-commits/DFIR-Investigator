@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <p class="subtitle">EVIDENCE MANAGEMENT</p>
+
+        <h1>Upload Evidence</h1>
+
+        <p class="description">
+            Add digital evidence to an investigation.
+        </p>
+    </div>
+
+    <a href="{{ url_for('case_detail', case_id=case.id) }}"
+       class="secondary-button">
+        Back to Case
+    </a>
+
+</div>
+
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>{{ case.case_code }}</h2>
+
+        <p class="form-description">
+            {{ case.title }}
+        </p>
+
+        <form action="{{ request.path }}" method="post"
+              enctype="multipart/form-data"><div>
+
+            <label for="evidence_file">
+                Select Evidence File
+            </label>
+
+            <input
+                type="file"
+                name="evidence_file"
+                id="evidence_file" class="req" />
+
+            <p class="help-text">
+                Maximum file size: 50 MB.
+            </p>
+
+            <p class="help-text">
+                Supported formats:
+                {{ allowed_extensions | join(", ") }}
+            </p>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="primary-button">
+                    Upload Evidence
+                </button>
+
+                <a href="{{ url_for('case_detail', case_id=case.id) }}"
+                   class="secondary-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </div></form>
+
+    </div>
+
+</div>
+
+{% endblock %}

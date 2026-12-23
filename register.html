@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h1>Create an Account</h1>
+
+        <p class="form-description">
+            Register to access the DFIR Investigator platform.
+        </p>
+
+        <form method="post" action="{{ url_for('register') }}"
+        ><div>
+
+            <div class="form-group">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username" class="req min3" />
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                   type="text"
+                   name="email"
+                   id="email" class="req email" />
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password" class="req min8" />
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirm_password">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password" class="req match" />
+
+            </div>
+
+            <button type="submit" class="primary-button">
+                Create Account
+            </button>
+
+        </div></form>
+
+        <p class="form-description">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="auth-link-button">
+               Log in
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

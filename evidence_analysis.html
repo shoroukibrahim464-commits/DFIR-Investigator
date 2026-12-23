@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="analysis-page">
+
+    <!-- Page Header -->
+    <div class="analysis-header">
+        <div>
+            <h1>Forensic Analysis Results</h1>
+            <p>Evidence: {{ evidence.original_filename }}</p>
+        </div>
+    </div>
+
+    {% if not analyses %}
+
+        <div class="analysis-card">
+            <h3>No analysis results yet</h3>
+            <p>Run forensic analysis to examine this evidence.</p>
+        </div>
+
+    {% else %}
+
+        {% for analysis in analyses %}
+
+            <div class="analysis-card">
+
+                <!-- File Metadata -->
+                <h2>File Metadata</h2>
+
+                <div class="metadata-grid">
+
+                    <div>
+                        <span>Filename</span>
+                        <strong>{{ analysis.data.metadata.filename }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Extension</span>
+                        <strong>{{ analysis.data.metadata.extension }}</strong>
+                    </div>
+
+                    <div>
+                        <span>File Size</span>
+                        <strong>{{ analysis.data.metadata.size_bytes }} bytes</strong>
+                    </div>
+
+                    <div>
+                        <span>Modified</span>
+                        <strong>{{ analysis.data.metadata.modified_time }}</strong>
+                    </div>
+
+                </div>
+
+                <!-- SHA-256 -->
+                <div class="hash-section">
+                    <span>SHA-256 Hash</span>
+                    <code>{{ analysis.data.metadata.sha256 }}</code>
+                </div>
+
+                <hr />
+
+                <!-- Extracted Information -->
+                <h2>Extracted Information</h2>
+
+                {% if analysis.data.extracted_data.email %}
+
+                    <div class="email-info">
+
+                        <p>
+                            <strong>Sender:</strong>
+                            {{ analysis.data.extracted_data.email.sender }}
+                        </p>
+
+                        <p>
+                            <strong>Receiver:</strong>
+                            {{ analysis.data.extracted_data.email.receiver }}
+                        </p>
+
+                        <p>
+                            <strong>Subject:</strong>
+                            {{ analysis.data.extracted_data.email.subject }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ analysis.data.extracted_data.email.date }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                {% if analysis.data.extracted_data.content_preview %}
+
+                    <h3>Content Preview</h3>
+
+                    <pre class="content-preview">{{ analysis.data.extracted_data.content_preview }}</pre>
+
+                {% endif %}
+
+                {% if analysis.data.extracted_data.columns %}
+
+                    <h3>CSV Columns</h3>
+
+                    <p>
+                        {{ analysis.data.extracted_data.columns | join(", ") }}
+                    </p>
+
+                    <p>
+                        <strong>Rows:</strong>
+                        {{ analysis.data.extracted_data.row_count }}
+                    </p>
+
+                {% endif %}
+
+                <hr />
+
+                <!-- Indicators of Compromise -->
+                <h2>Indicators of Compromise (IOCs)</h2>
+
+                <div class="ioc-grid">
+
+                    <div class="ioc-item">
+                        <h3>IP Addresses</h3>
+
+                        {% for ip in analysis.data.iocs.ip_addresses %}
+                            <p>{{ ip }}</p>
+                        {% else %}
+                            <p class="no-result">No IP addresses found.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="ioc-item">
+                        <h3>Domains</h3>
+
+                        {% for domain in analysis.data.iocs.domains %}
+                            <p>{{ domain }}</p>
+                        {% else %}
+                            <p class="no-result">No domains found.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="ioc-item">
+                        <h3>URLs</h3>
+
+                        {% for url in analysis.data.iocs.urls %}
+                            <p class="ioc-value">{{ url }}</p>
+                        {% else %}
+                            <p class="no-result">No URLs found.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="ioc-item">
+                        <h3>Email Addresses</h3>
+
+                        {% for email in analysis.data.iocs.emails %}
+                            <p>{{ email }}</p>
+                        {% else %}
+                            <p class="no-result">No email addresses found.</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <!-- Analysis Time -->
+                <div class="analysis-time">
+                    <strong>Analysis Time:</strong>
+                    {{ analysis.analyzed_at }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    <!-- Back to Evidence -->
+    <a class="back-link"
+       href="{{ url_for('evidence_detail', evidence_id=evidence.id) }}">
+        ← Back to Evidence
+    </a>
+
+</div>
+
+{% endblock %}
+
