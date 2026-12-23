@@ -1,0 +1,27 @@
+From: security-alert@fake-bank.com
+To: user@example.com
+Subject: Urgent! Your Account Will Be Suspended
+
+Dear Customer,
+
+We detected suspicious activity on your bank account.
+
+Your account will be permanently suspended within 24 hours unless you verify your information immediately.
+
+Click the link below to restore access:
+
+http://fake-bank-login.example.com/verify
+
+Please enter your username and password to confirm your identity.
+
+Regards,
+Bank Security Team
+
+Sender: security-alert@fake-bank.com
+IP: 192.168.1.100
+URL: http://fake-bank-login.example.com/verify
+
+2026-11-18 09:15:00 - Suspicious email received by the user.
+2026-11-18 09:20:00 - User clicked the suspicious link.
+2026-11-18 09:25:00 - Suspicious login activity detected.
+2026-11-18 09:30:00 - Security investigation started.
